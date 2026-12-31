@@ -7,8 +7,18 @@ A free snake game that runs in the browser, with four game modes and four speeds
 
 ![SnakeNest preview](packages/web/public/og-snake-game.png)
 
+## Sponsors
+
+| Sponsor | What it offers |
+| --- | --- |
+| [ToolEnhancer](http://toolenhancer.com/) | Free online tools for images, video, audio and PDFs |
+| [CalcDigit](https://calcdigit.com) | Free online calculators for finance, health and maths |
+
+Both are shown above the game and in the site footer. The list is in [`sponsors.ts`](packages/web/src/config/sponsors.ts).
+
 ## Contents
 
+- [Sponsors](#sponsors)
 - [Game modes](#game-modes)
 - [Controls](#controls)
 - [Difficulty and scoring](#difficulty-and-scoring)
@@ -19,7 +29,6 @@ A free snake game that runs in the browser, with four game modes and four speeds
 - [Pages](#pages)
 - [Deployment](#deployment)
 - [Data and privacy](#data-and-privacy)
-- [Sponsors](#sponsors)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -113,8 +122,8 @@ snakenest/
 │       ├── public/            # Favicon, share image, web manifest
 │       └── src/
 │           ├── app/           # Next.js routes, sitemap, robots
-│           ├── components/    # Board, controls, header, footer
-│           ├── config/        # Mode pages (registry.ts)
+│           ├── components/    # Board, controls, header, footer, sponsor card
+│           ├── config/        # Mode pages (registry.ts), sponsors (sponsors.ts)
 │           ├── context/       # Shared game state
 │           ├── hooks/         # Game loop, keyboard, swipe
 │           ├── lib/           # SEO metadata and site URL
@@ -147,15 +156,12 @@ If you host a copy on another domain, search `packages/web/src` for `snakenest.v
 
 Scores, statistics and settings are stored in your browser's local storage and are not sent to a server. The live site uses Google Tag Manager and Google Analytics to count visits. See the [privacy policy](https://snakenest.vercel.app/privacy-policy) for details.
 
-## Sponsors
-
-- [ToolEnhancer](http://toolenhancer.com/): Free online tools for images, video, audio and PDFs.
-- [CalcDigit](https://calcdigit.com): Free online calculators for finance, health and maths.
-
 ## Contributing
 
 Bug reports and ideas are welcome in the [issues](https://github.com/shoaibmarif/snakenest/issues). For a code change, fork the repository, run `npm test` and `npm run build:web`, then open a pull request against `master`.
 
+For anything else, use the email address on the [contact page](https://snakenest.vercel.app/contact).
+
 ## Author
 
-Shoaib M. Arif - [GitHub](https://github.com/shoaibmarif/snakenest) - [LinkedIn](https://www.linkedin.com/in/shoaibmarif/)
+Shoaib M. Arif - [Source code](https://github.com/shoaibmarif/snakenest) - [LinkedIn](https://www.linkedin.com/in/shoaibmarif/)
