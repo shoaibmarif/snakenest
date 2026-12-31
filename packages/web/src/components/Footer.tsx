@@ -74,8 +74,18 @@ export const Footer: React.FC = () => (
           <p className="font-semibold text-ink">Site</p>
           <ul className="mt-3 space-y-2.5">
             <li>
+              <Link href="/contact" className={LINK}>
+                Contact
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy-policy" className={LINK}>
                 Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className={LINK}>
+                Terms and conditions
               </Link>
             </li>
             <li>

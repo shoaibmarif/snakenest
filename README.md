@@ -130,7 +130,9 @@ Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Vitest.
 | --- | --- |
 | `/` | The game |
 | `/modes` and `/modes/[slug]` | All modes, and one playable page per mode |
+| `/contact` | Contact form that opens a prefilled GitHub issue |
 | `/privacy-policy` | Privacy policy |
+| `/terms` | Terms and conditions |
 | `/sitemap.xml`, `/robots.txt` | Generated at build time |
 
 Mode pages come from [`registry.ts`](packages/web/src/config/registry.ts). A new entry there also gets a page and a place in the sitemap. The game rules still have to be written.
@@ -143,7 +145,7 @@ If you host a copy on another domain, search `packages/web/src` for `snakenest.v
 
 ## Data and privacy
 
-Scores, statistics and settings are stored in your browser's local storage and are not sent to a server. The live site uses Google Analytics to count visits. See the [privacy policy](https://snakenest.vercel.app/privacy-policy) for details.
+Scores, statistics and settings are stored in your browser's local storage and are not sent to a server. The live site uses Google Tag Manager and Google Analytics to count visits. See the [privacy policy](https://snakenest.vercel.app/privacy-policy) for details.
 
 ## Sponsors
 

@@ -1,18 +1,13 @@
 import React from 'react';
-
-const linkClass = 'font-semibold text-accent underline underline-offset-4 hover:text-accent-strong';
+import Link from 'next/link';
+import { InfoPage, infoLinkClass } from './InfoPage';
 
 export const PrivacyPolicy: React.FC = () => (
-  <article className="mx-auto w-full max-w-3xl space-y-8 py-10 leading-relaxed text-muted [&_h2]:font-heading [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink">
-    <header>
-      <h1 className="font-heading text-3xl font-bold text-ink sm:text-4xl">Privacy policy</h1>
-      <p className="mt-2 text-sm">Effective September 2026. Last updated September 16, 2026.</p>
-      <p className="mt-6 text-lg text-ink">
-        SnakeNest does not collect, store or sell information that identifies you. Your game state,
-        preferences and high scores stay on your device.
-      </p>
-    </header>
-
+  <InfoPage
+    title="Privacy policy"
+    updated="December 31, 2026"
+    intro="SnakeNest has no accounts. Your scores and settings stay on your device, and Google's analytics tools count visits to the site."
+  >
     <section>
       <h2>Local storage</h2>
       <p>The game uses your browser&apos;s localStorage to keep:</p>
@@ -22,7 +17,7 @@ export const PrivacyPolicy: React.FC = () => (
         <li>preferences such as theme, mute and swipe controls</li>
       </ul>
       <p>
-        This data never leaves your browser and is never sent to a server. You can delete it from the
+        The game does not send this data to a server. You can delete it from the
         Settings panel or by clearing your browser data.
       </p>
     </section>
@@ -36,26 +31,47 @@ export const PrivacyPolicy: React.FC = () => (
     </section>
 
     <section>
-      <h2>Analytics</h2>
+      <h2>Analytics and cookies</h2>
       <p>
-        We use Google Analytics with anonymized traffic data to understand performance, device
-        compatibility and stability. Your identity is not tied to your gameplay.
+        The site loads Google Tag Manager and Google Analytics to count visits and see which pages and
+        devices people use. Google may set cookies and receives technical data such as your IP address,
+        browser and the page you opened. You can block this with your browser&apos;s cookie settings or{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className={infoLinkClass}>
+          Google&apos;s opt-out add-on
+        </a>
+        . See{' '}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={infoLinkClass}>
+          Google&apos;s privacy policy
+        </a>{' '}
+        for how it uses the data.
       </p>
     </section>
 
     <section>
-      <h2>Contact</h2>
+      <h2>Contact form</h2>
       <p>
-        SnakeNest is open source under the MIT License. For questions, reach the developer on{' '}
-        <a href="https://github.com/shoaibmarif" target="_blank" rel="noopener noreferrer" className={linkClass}>
-          GitHub
-        </a>{' '}
-        or{' '}
-        <a href="https://www.linkedin.com/in/shoaibmarif/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-          LinkedIn
-        </a>
+        SnakeNest does not store what you type in the contact form. When you press the button, your browser
+        passes the subject and message to GitHub, where you decide whether to post them publicly.
+        GitHub&apos;s own privacy policy applies there.
+      </p>
+    </section>
+
+    <section>
+      <h2>Sponsor links</h2>
+      <p>
+        Sponsor links open other websites, which have their own privacy policies.
+      </p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <p>
+        Use the{' '}
+        <Link href="/contact" className={infoLinkClass}>
+          contact page
+        </Link>
         .
       </p>
     </section>
-  </article>
+  </InfoPage>
 );

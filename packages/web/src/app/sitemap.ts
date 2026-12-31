@@ -15,12 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'daily',
       priority: 1.0
     },
-    {
-      url: `${SITE_CONFIG.siteUrl}/privacy-policy`,
+    ...['/contact', '/privacy-policy', '/terms'].map((path) => ({
+      url: `${SITE_CONFIG.siteUrl}${path}`,
       lastModified: currentDate,
-      changeFrequency: 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.5
-    }
+    }))
   ];
 
   // 2. Category Hub Pages
