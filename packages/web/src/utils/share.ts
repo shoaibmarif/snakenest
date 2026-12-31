@@ -5,7 +5,7 @@ export interface ShareResult {
 }
 
 export async function shareGameScore(score: number, modeName: string): Promise<ShareResult> {
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://snakenest.netlify.app/';
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://snakenest.vercel.app/';
   const shareText = `I scored ${score} points in Snake Game (${modeName})! Can you beat my score? 🐍 Play now: ${currentUrl}`;
   const shareData = {
     title: 'Snake Game Online Score',

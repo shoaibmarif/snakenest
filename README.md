@@ -1,161 +1,157 @@
-# Snake Game Online – Production-Ready Next.js & Modern Monorepo
+# SnakeNest
 
-A modern, accessible, high-performance **Snake Game web application** built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, HTML5 Canvas, and native Web Audio API synthesis. Deployed with static export on Netlify or Vercel with zero external backend or database dependencies—100% playable offline.
+A free snake game that runs in the browser, with four game modes and four speeds. There is no account, no install and no backend.
 
----
+**Play it:** [snakenest.vercel.app](https://snakenest.vercel.app/)
+**Source:** [github.com/shoaibmarif/snakenest](https://github.com/shoaibmarif/snakenest)
 
-## 🎮 Key Features
+![SnakeNest preview](packages/web/public/og-snake-game.png)
 
-- **Intuitive & Responsive Gameplay**:
-  - Crisp HTML5 Canvas rendering scaled with `window.devicePixelRatio` for razor-sharp visuals on Retina and high-DPI displays.
-  - Fully responsive layout adapting from 320px mobile devices to 4K desktop screens without horizontal scroll.
-- **Universal Controls**:
-  - **Keyboard**: Arrow keys, `W` `A` `S` `D`, `Spacebar` (Pause/Resume), `Enter` (Start/Restart), and `Esc` (Pause). Prevents page scrolling.
-  - **Mobile Touch**: Ergonomic on-screen tactile D-Pad for one-handed play.
-  - **Swipe Gestures**: Natural touch swipe directly on the game canvas with `touch-action: none`.
-- **4 Unique Game Modes**:
-  1. **Classic Mode**: The definitive experience. Arena walls and body collisions cause game over.
-  2. **Endless Mode**: Wrap-around edges. Moving off any border seamlessly reappears on the opposite side.
-  3. **Time Challenge**: 60-second countdown sprint! Eating apples rewards +3s bonus time and score multipliers.
-  4. **Obstacles Mode**: Fair, symmetrical static maze barrier blocks strategically placed across the arena.
-- **4 Difficulty Speed Levels**:
-  - **Easy**: 6 moves/sec (1.0× score multiplier)
-  - **Normal**: 9 moves/sec (1.25× score multiplier)
-  - **Hard**: 13 moves/sec (1.5× score multiplier)
-  - **Expert**: 17 moves/sec (2.0× score multiplier)
-- **Multi-Tiered Food & Progression**:
-  - **Normal Apple**: +10 base points (constant spawn)
-  - **Bonus Golden Fruit**: +25 base points (temporary 7s appearance with glow)
-  - **Special Cosmic Gem**: +50 base points (rare 5s appearance)
-  - **Level System**: Advances every 100 points with gradual speed tuning.
-- **Client-Side Web Audio API Synthesizer**:
-  - Zero external MP3/WAV file dependencies.
-  - Custom synthesized sound effects for start, food collected, bonus gems, level up, game over, clicks, and pause.
-  - Audio starts only on user interaction respecting browser autoplay policies; toggleable anytime.
-- **Theme Support**:
-  - Modern dark arcade theme by default.
-  - Clean light mode theme with instant toggle and zero-FOUC inline hydration check.
-- **LocalStorage Persistence**:
-  - Versioned storage (`snake-game-settings-v1`, `snake-game-statistics-v1`).
-  - Tracks high scores, best per mode, best per difficulty, total runs, food collected, and longest snake length.
-  - Settings panel with confirmed factory reset option.
-- **Score Sharing**:
-  - Web Share API integration with automatic fallback to clipboard copy.
-- **Next.js SEO & Accessibility**:
-  - File-system App Router with pre-rendered routes (`/`, `/privacy-policy`, and custom 404).
-  - Next.js Metadata API with Open Graph, Twitter cards, and Schema.org `VideoGame` & `WebSite` JSON-LD graph.
-  - Self-hosted Google Fonts (`Montserrat` & `Poppins`) via `next/font/google` for zero layout shift.
-  - Accessible ARIA labels, focus states, and `prefers-reduced-motion` support.
+## Contents
 
----
+- [Game modes](#game-modes)
+- [Controls](#controls)
+- [Difficulty and scoring](#difficulty-and-scoring)
+- [Other features](#other-features)
+- [Run it locally](#run-it-locally)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Pages](#pages)
+- [Deployment](#deployment)
+- [Data and privacy](#data-and-privacy)
+- [Contributing](#contributing)
+- [Author](#author)
 
-## 🏗️ Monorepo Architecture (npm workspaces)
+## Game modes
 
-```text
-my-monorepo/
-├── packages/
-│   ├── core/                  # Pure logic & algorithms engine (Zero UI dependencies)
-│   │   ├── src/
-│   │   │   ├── game/          # Game engine, collision, food, scoring, modes
-│   │   │   └── index.ts       # Unified exports
-│   │   └── tests/             # Vitest unit test suite (20 tests)
-│   │
-│   └── web/                   # Snake Game Next.js App (Next.js 16 + React 19 + Tailwind v4)
-│       ├── public/            # robots.txt, sitemap.xml, site.webmanifest, favicon.svg
-│       ├── src/
-│       │   ├── app/           # Next.js App Router (layout.tsx, page.tsx, privacy-policy/, not-found.tsx)
-│       │   ├── components/    # Header, GameBoard, ScoreBoard, GameOverlay, Controls, Settings, FAQ
-│       │   ├── context/       # GameContext provider
-│       │   ├── hooks/         # useGameLoop, useKeyboardControls, useSwipeControls, useSnakeGame
-│       │   └── utils/         # audio (Web Audio API), storage, share
-│       ├── next.config.mjs    # Next.js configuration (static export + core transpilation)
-│       └── postcss.config.mjs # Tailwind CSS v4 PostCSS configuration
-│
-├── netlify.toml               # Netlify Next.js static deployment configuration
-└── package.json               # Workspace root scripts
-```
+| Mode | Rules |
+| --- | --- |
+| [Classic](https://snakenest.vercel.app/modes/classic) | Hitting a wall or your own tail ends the game. |
+| [Endless](https://snakenest.vercel.app/modes/endless) | Leave one edge and you come back on the opposite side. Only your tail can stop you. |
+| [Time Challenge](https://snakenest.vercel.app/modes/time-challenge) | You start with 60 seconds. Eating adds 3 seconds to the clock. |
+| [Obstacles](https://snakenest.vercel.app/modes/obstacles) | Classic rules, plus fixed blocks near each corner of the board. |
 
----
+## Controls
 
-## 🚀 Quick Start & Scripts
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | Arrow keys or `W` `A` `S` `D` | Swipe on the board, or use the on-screen D-pad |
+| Pause or resume | `Space` or `Esc` | Pause button |
+| Start or restart | `Enter` | Start button |
 
-### Prerequisites
-- Node.js >= 18.0.0 (tested on v22.16.0)
-- npm >= 9.0.0 (tested on v11.6.2)
+## Difficulty and scoring
 
-### Installation
+| Difficulty | Starting speed | Score multiplier |
+| --- | --- | --- |
+| Easy | 6 moves per second | 1x |
+| Normal | 9 moves per second | 1.25x |
+| Hard | 13 moves per second | 1.5x |
+| Expert | 17 moves per second | 2x |
+
+| Food | Base points | Stays on the board |
+| --- | --- | --- |
+| Apple | 10 | Until eaten |
+| Golden fruit | 25 | 7 seconds |
+| Purple gem | 50 | 5 seconds |
+
+Points are the base value times the difficulty multiplier. You go up a level every 100 points, and each level shortens the time between moves by 2%, up to 20%.
+
+The values live in [`constants.ts`](packages/core/src/game/constants.ts) and [`scoring.ts`](packages/core/src/game/scoring.ts).
+
+## Other features
+
+- Dark and light themes
+- Sound effects generated with the Web Audio API, so there are no audio files to download
+- High scores and lifetime statistics, saved in the browser
+- Score sharing through the device's share menu, or copied to the clipboard
+- Three small text tools: a [slug generator](https://snakenest.vercel.app/tools/slug-generator), a [text analyzer](https://snakenest.vercel.app/tools/text-analyzer) and an [FNV-1a hash generator](https://snakenest.vercel.app/tools/hash-generator)
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 20.9 or newer, and npm.
+
 ```bash
+git clone https://github.com/shoaibmarif/snakenest.git
+cd snakenest
 npm install
-```
-
-### Development
-```bash
-# Run Next.js web application dev server (port 3000)
 npm run dev
 ```
 
-### Run Unit Tests
-```bash
-# Runs Vitest unit tests in packages/core
-npm run test
-```
+Then open [http://localhost:3000](http://localhost:3000). No environment variables are needed.
 
-### Production Build
+To check the production build:
+
 ```bash
-# Build Next.js web application (static export into packages/web/out)
 npm run build:web
-
-# Run preview server for built Next.js application
-npm run start:web
-
-# Build all packages across the entire monorepo
-npm run build
+npx serve packages/web/out
 ```
 
----
+The site is a static export, so `npm start` (`next start`) does not serve it. Use any static file server on `packages/web/out`.
 
-## 🌐 Netlify Deployment
+## Scripts
 
-The repository is configured for static export deployment out of the box via `netlify.toml`:
+Run these from the repository root.
 
-```toml
-[build]
-  command = "npm run build:web"
-  publish = "packages/web/out"
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the dev server on port 3000 |
+| `npm run build:web` | Builds the static site into `packages/web/out` |
+| `npm test` | Runs the game engine tests with Vitest |
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+## Project structure
 
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+The repository uses npm workspaces. The game rules sit in `core`, which has no UI code, and the website in `web` draws them on a canvas.
 
-[[headers]]
-  for = "/_next/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+```text
+snakenest/
+├── packages/
+│   ├── core/
+│   │   ├── src/
+│   │   │   ├── algorithms/    # Slug, text and hash functions used by the tools
+│   │   │   ├── game/          # Engine, collision, food, scoring, modes
+│   │   │   └── models/        # Shared types
+│   │   └── tests/             # Vitest tests
+│   └── web/
+│       ├── public/            # Favicon, share image, web manifest
+│       └── src/
+│           ├── app/           # Next.js routes, sitemap, robots
+│           ├── components/    # Board, controls, header, footer
+│           ├── config/        # Mode and tool pages (registry.ts)
+│           ├── context/       # Shared game state
+│           ├── hooks/         # Game loop, keyboard, swipe
+│           ├── lib/           # SEO metadata and site URL
+│           └── utils/         # Sound, storage, sharing
+└── package.json
 ```
 
----
+Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Vitest.
 
-## ✅ Quality Assurance & Testing Checklist
+## Pages
 
-- [x] **Next.js App Router**: Modern `src/app/` layout, pre-rendered static routes (`/`, `/privacy-policy`, `404`).
-- [x] **Monorepo Integration**: `@project/core` transpiled seamlessly into Next.js via `transpilePackages`.
-- [x] **Font Optimization**: Google Fonts loaded via `next/font/google` for zero layout shifts and offline support.
-- [x] **Movement & Controls**: Direction buffering prevents self-reversals (e.g. UP -> DOWN).
-- [x] **Collision Detection**: Wall collision (Classic/Time/Obstacles) and border wrap (Endless).
-- [x] **Food Placement**: Food never spawns on top of the snake body or obstacle blocks.
-- [x] **Game Loop**: Delta-time accumulator using `requestAnimationFrame` ensures consistent movement speeds independent of monitor refresh rate (60Hz / 120Hz / 144Hz).
-- [x] **Touch & Gesture Handling**: `touch-action: none` prevents accidental page scrolling during swipe or D-pad gameplay.
-- [x] **Audio Synthesis**: Web Audio API frequencies synthesized cleanly without external audio network requests.
-- [x] **Persistence**: Settings and high-score records survive page refreshes with safe JSON parsing and default fallback.
-- [x] **Accessibility**: ARIA labels, keyboard focus outlines, and high contrast ratios across both dark and light modes.
-- [x] **Unit Testing**: 20/20 Vitest unit tests passing in `@project/core`.
-- [x] **Production Bundle**: Zero TypeScript or Next.js build errors.
+| Path | Content |
+| --- | --- |
+| `/` | The game |
+| `/modes` and `/modes/[slug]` | All modes, and one playable page per mode |
+| `/tools` and `/tools/[slug]` | The text tools |
+| `/privacy-policy` | Privacy policy |
+| `/sitemap.xml`, `/robots.txt` | Generated at build time |
+
+Mode and tool pages come from [`registry.ts`](packages/web/src/config/registry.ts). A new entry there also gets a page and a place in the sitemap. The game rules or the tool itself still have to be written.
+
+## Deployment
+
+The site is hosted on [Vercel](https://vercel.com/), which builds and publishes every push to `master`.
+
+If you host a copy on another domain, search `packages/web/src` for `snakenest.vercel.app` and replace it. The address is used in the canonical links, the sitemap, the share text and the structured data. Also replace or remove the Google Analytics ID, the Tag Manager ID and the Search Console code in [`layout.tsx`](packages/web/src/app/layout.tsx).
+
+## Data and privacy
+
+Scores, statistics and settings are stored in your browser's local storage and are not sent to a server. The live site uses Google Analytics to count visits. See the [privacy policy](https://snakenest.vercel.app/privacy-policy) for details.
+
+## Contributing
+
+Bug reports and ideas are welcome in the [issues](https://github.com/shoaibmarif/snakenest/issues). For a code change, fork the repository, run `npm test` and `npm run build:web`, then open a pull request against `master`.
+
+## Author
+
+Shoaib M. Arif - [GitHub](https://github.com/shoaibmarif) - [LinkedIn](https://www.linkedin.com/in/shoaibmarif/)

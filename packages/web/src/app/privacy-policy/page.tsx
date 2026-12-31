@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     'SnakeNest privacy policy: 100% client-side, zero personal data tracking, private local-storage high score persistence, and offline Web Audio architecture.',
   alternates: {
-    canonical: 'https://snakenest.netlify.app/privacy-policy',
+    canonical: 'https://snakenest.vercel.app/privacy-policy',
   },
 };
 

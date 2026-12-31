@@ -27,10 +27,10 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({
   if (gameState.status === 'playing') return null;
 
   const handleShare = async () => {
-    const text = `🐍 I scored ${gameState.score} points on SnakeNest (${settings.gameMode} mode, ${settings.difficulty} difficulty)! Can you beat me? Play free: https://snakenest.netlify.app/`;
+    const text = `🐍 I scored ${gameState.score} points on SnakeNest (${settings.gameMode} mode, ${settings.difficulty} difficulty)! Can you beat me? Play free: https://snakenest.vercel.app/`;
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
-        await navigator.share({ title: 'SnakeNest - Classic Retro Snake', text, url: 'https://snakenest.netlify.app/' });
+        await navigator.share({ title: 'SnakeNest - Classic Retro Snake', text, url: 'https://snakenest.vercel.app/' });
         return;
       } catch {
         // Fallback to clipboard if share was cancelled or failed

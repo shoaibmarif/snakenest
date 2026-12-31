@@ -3,11 +3,11 @@ import type { RegistryItem, CategoryInfo } from '../config/registry';
 
 export const SITE_CONFIG = {
   name: 'SnakeNest',
-  siteUrl: 'https://snakenest.netlify.app',
+  siteUrl: 'https://snakenest.vercel.app',
   defaultTitle: 'Snake Game Online – Play Classic Snake Game Free',
   defaultDescription:
     'Play Snake Game online for free. Enjoy classic retro arcade gameplay with 4 modes, 4 difficulty tiers, local high scores, keyboard controls, and touch support.',
-  ogImage: 'https://snakenest.netlify.app/og-snake-game.png',
+  ogImage: 'https://snakenest.vercel.app/og-snake-game.png',
   author: 'Shoaib M. Arif',
   authorUrl: 'https://github.com/shoaibmarif',
   twitterHandle: '@shoaibmarif',

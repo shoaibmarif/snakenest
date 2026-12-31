@@ -87,11 +87,11 @@ export const Workbench: React.FC = () => {
             </div>
           </div>
           <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-            High-performance SPA with full SEO metadata, Schema.org JSON-LD, PWA manifest, and Netlify CI/CD.
+            High-performance SPA with full SEO metadata, Schema.org JSON-LD, PWA manifest, and Vercel deployment.
           </p>
           <div className="rounded-lg bg-slate-950/80 p-3 text-xs font-mono text-slate-300 border border-slate-800/80">
-            <div className="text-slate-500 mb-1">// netlify.toml</div>
-            <div className="text-cyan-400">publish = "packages/web/dist"</div>
+            <div className="text-slate-500 mb-1">// next.config</div>
+            <div className="text-cyan-400">output: 'export'</div>
           </div>
         </div>
       </section>

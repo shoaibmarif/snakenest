@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://snakenest.netlify.app'),
+  metadataBase: new URL('https://snakenest.vercel.app'),
   title: {
     default: 'Snake Game Online – Play Classic Snake Game Free',
     template: '%s | SnakeNest',
@@ -52,6 +52,9 @@ export const metadata: Metadata = {
     'max-snippet': -1,
     'max-video-preview': -1,
   },
+  verification: {
+    google: '8U-mnfxkCmnhPgRbbFKwOQRiZ0ecHLK-vVbyoz1pgzw',
+  },
   manifest: '/site.webmanifest',
   icons: {
     icon: '/favicon.svg',
@@ -60,14 +63,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://snakenest.netlify.app/',
+    url: 'https://snakenest.vercel.app/',
     siteName: 'SnakeNest',
     title: 'Snake Game Online – Play Classic Snake Game Free',
     description:
       'Play Snake Game online for free. Enjoy classic Snake gameplay with multiple modes, difficulty levels, high scores, keyboard controls, and mobile touch support.',
     images: [
       {
-        url: 'https://snakenest.netlify.app/og-snake-game.png',
+        url: 'https://snakenest.vercel.app/og-snake-game.png',
         width: 1200,
         height: 630,
         alt: 'Snake Game Online - SnakeNest Arcade Preview',
@@ -79,10 +82,10 @@ export const metadata: Metadata = {
     title: 'Snake Game Online – Play Classic Snake Game Free',
     description:
       'Play Snake Game online for free. Enjoy classic Snake gameplay with multiple modes, difficulty levels, high scores, keyboard controls, and mobile touch support.',
-    images: ['https://snakenest.netlify.app/og-snake-game.png'],
+    images: ['https://snakenest.vercel.app/og-snake-game.png'],
   },
   alternates: {
-    canonical: 'https://snakenest.netlify.app/',
+    canonical: 'https://snakenest.vercel.app/',
   },
 };
 
@@ -91,8 +94,8 @@ const jsonLdSchema = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://snakenest.netlify.app/#website',
-      url: 'https://snakenest.netlify.app/',
+      '@id': 'https://snakenest.vercel.app/#website',
+      url: 'https://snakenest.vercel.app/',
       name: 'SnakeNest',
       alternateName: 'Snake Game Online',
       description: 'Play classic Snake Game online for free with multiple modes, high scores, and mobile touch support.',
@@ -100,10 +103,10 @@ const jsonLdSchema = {
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://snakenest.netlify.app/#webapp',
+      '@id': 'https://snakenest.vercel.app/#webapp',
       name: 'Snake Game Online',
       alternateName: 'SnakeNest',
-      url: 'https://snakenest.netlify.app/',
+      url: 'https://snakenest.vercel.app/',
       applicationCategory: 'GameApplication',
       operatingSystem: 'Any modern web browser',
       browserRequirements: 'Requires HTML5 Canvas and Web Audio API support',
@@ -121,7 +124,7 @@ const jsonLdSchema = {
     },
     {
       '@type': 'VideoGame',
-      '@id': 'https://snakenest.netlify.app/#game',
+      '@id': 'https://snakenest.vercel.app/#game',
       name: 'Snake Game Online',
       description: 'Play the classic retro Snake Game in your browser. Grow your snake, collect apples, avoid walls and obstacles, and beat your high scores.',
       genre: ['Arcade', 'Retro', 'Casual'],
@@ -129,7 +132,7 @@ const jsonLdSchema = {
       applicationCategory: 'Game',
       operatingSystem: 'Any modern web browser',
       inLanguage: 'en',
-      image: 'https://snakenest.netlify.app/og-snake-game.png',
+      image: 'https://snakenest.vercel.app/og-snake-game.png',
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -138,7 +141,7 @@ const jsonLdSchema = {
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://snakenest.netlify.app/#faq',
+      '@id': 'https://snakenest.vercel.app/#faq',
       mainEntity: [
         {
           '@type': 'Question',
@@ -220,7 +223,7 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLdSchema),
           }}
         />
-        {/* Google Tag Manager (lazy loaded for optimal LCP / INP performance) */}
+        {/* Google Analytics and Tag Manager (lazy loaded for optimal LCP / INP performance) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-E9KYVZDRWT"
           strategy="lazyOnload"
@@ -231,8 +234,14 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-E9KYVZDRWT');
+            // The gtm.js event is what starts the tags inside the container.
+            dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
           `}
         </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5BPNJJFQ"
+          strategy="lazyOnload"
+        />
       </head>
       <body
         className={`${montserrat.variable} ${poppins.variable} font-body min-h-screen antialiased`}
