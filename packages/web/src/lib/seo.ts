@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
     'Play Snake Game online for free. Enjoy classic retro arcade gameplay with 4 modes, 4 difficulty tiers, local high scores, keyboard controls, and touch support.',
   ogImage: 'https://snakenest.vercel.app/og-snake-game.png',
   author: 'Shoaib M. Arif',
-  authorUrl: 'https://github.com/shoaibmarif',
+  authorUrl: 'https://github.com/shoaibmarif/snakenest',
   twitterHandle: '@shoaibmarif',
   locale: 'en_US'
 };

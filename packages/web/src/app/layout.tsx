@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     'mobile snake',
     'snakenest',
   ],
-  authors: [{ name: 'Shoaib M. Arif', url: 'https://github.com/shoaibmarif' }],
+  authors: [{ name: 'Shoaib M. Arif', url: 'https://github.com/shoaibmarif/snakenest' }],
   creator: 'Shoaib M. Arif',
   robots: {
     index: true,
@@ -119,7 +119,7 @@ const jsonLdSchema = {
       author: {
         '@type': 'Person',
         name: 'Shoaib M. Arif',
-        url: 'https://github.com/shoaibmarif',
+        url: 'https://github.com/shoaibmarif/snakenest',
       },
     },
     {

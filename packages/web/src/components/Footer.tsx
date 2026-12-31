@@ -22,10 +22,10 @@ export const Footer: React.FC = () => (
           </p>
           <div className="mt-4 flex gap-5">
             <a
-              href="https://github.com/shoaibmarif"
+              href="https://github.com/shoaibmarif/snakenest"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Shoaib M. Arif GitHub Profile"
+              aria-label="SnakeNest source code on GitHub"
               className={`inline-flex items-center gap-2 py-1 ${LINK}`}
             >
               <Github className="h-4 w-4" /> GitHub
