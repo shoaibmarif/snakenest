@@ -3,7 +3,6 @@ import {
   Code2,
   Box,
   Cpu,
-  Chrome,
   CheckCircle2,
   Copy,
   Hash,
@@ -20,7 +19,7 @@ import {
 
 export const Workbench: React.FC = () => {
   const [inputText, setInputText] = useState(
-    'Modern TypeScript Monorepo Architecture with React 19 and Chrome Extension V3'
+    'Modern TypeScript Monorepo Architecture with React 19 and Next.js'
   );
   const [copied, setCopied] = useState(false);
 
@@ -48,12 +47,12 @@ export const Workbench: React.FC = () => {
         </h1>
         <p className="max-w-3xl text-sm sm:text-base text-slate-400">
           Configured with npm workspaces, direct source imports, Vitest unit testing, React 19,
-          Tailwind CSS v4, and dual-target Chrome Extension bundling.
+          and Tailwind CSS v4.
         </p>
       </section>
 
       {/* Package Grid Overview */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Core Package */}
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-sm relative overflow-hidden group hover:border-slate-700 transition-all">
           <div className="absolute top-0 right-0 h-24 w-24 bg-blue-500/10 rounded-bl-full pointer-events-none" />
@@ -94,36 +93,6 @@ export const Workbench: React.FC = () => {
             <div className="text-slate-500 mb-1">// netlify.toml</div>
             <div className="text-cyan-400">publish = "packages/web/dist"</div>
           </div>
-        </div>
-
-        {/* Extension Package */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 backdrop-blur-sm relative overflow-hidden group hover:border-slate-700 transition-all">
-          <div className="absolute top-0 right-0 h-24 w-24 bg-amber-500/10 rounded-bl-full pointer-events-none" />
-          <div className="flex items-center gap-3 mb-4">
-            <div className="rounded-xl bg-amber-500/10 p-2.5 text-amber-400 border border-amber-500/20">
-              <Chrome className="h-5 w-5" />
-            </div>
-            <div>
-              <h2 className="font-semibold text-white">@project/extension</h2>
-              <span className="text-xs font-mono text-amber-400">Manifest V3 • Multi-Input</span>
-            </div>
-          </div>
-          <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-            Dual-target Rollup bundling both popup.html and background.js service worker with unhashed root filenames.
-          </p>
-          <div className="rounded-lg bg-slate-950/80 p-3 text-xs font-mono text-slate-300 border border-slate-800/80 mb-3">
-            <div className="text-slate-500 mb-1">// vite.config.ts</div>
-            <div className="text-amber-400">dist/background.js & dist/popup.html</div>
-          </div>
-          <a
-            href="https://chromewebstore.google.com/detail/snakenest-%E2%80%93-classic-retro/kccmemenobofeaoedlojngldeehjbjgg"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 px-3 py-1.5 text-xs font-semibold transition-colors"
-          >
-            <Chrome className="h-3.5 w-3.5" />
-            <span>Install on Chrome Web Store</span>
-          </a>
         </div>
       </section>
 

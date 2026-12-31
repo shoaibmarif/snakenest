@@ -9,14 +9,9 @@ export interface WorkspaceMetadata {
 export interface WorkbenchTask {
   id: string;
   title: string;
-  category: 'core' | 'web' | 'extension' | 'infra';
+  category: 'core' | 'web' | 'infra';
   completed: boolean;
   timestamp: number;
-}
-
-export interface ExtensionCommandMessage {
-  type: 'EXECUTE_COMMAND' | 'GET_STATUS' | 'STORE_DATA';
-  payload?: Record<string, unknown>;
 }
 
 export interface CommandResponse<T = unknown> {

@@ -6,7 +6,7 @@ import { ClientLayout } from './ClientLayout';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
-  weight: ['600', '700', '900'],
+  weight: ['600', '700'],
   variable: '--font-montserrat',
   display: 'swap',
 });
@@ -19,7 +19,7 @@ const poppins = Poppins({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#090d16',
+  themeColor: '#111412',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -235,7 +235,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={`${montserrat.variable} ${poppins.variable} font-body min-h-screen antialiased selection:bg-emerald-500 selection:text-white`}
+        className={`${montserrat.variable} ${poppins.variable} font-body min-h-screen antialiased`}
       >
         <ClientLayout>{children}</ClientLayout>
       </body>

@@ -60,19 +60,16 @@ my-monorepo/
 │   │   │   └── index.ts       # Unified exports
 │   │   └── tests/             # Vitest unit test suite (20 tests)
 │   │
-│   ├── web/                   # Snake Game Next.js App (Next.js 16 + React 19 + Tailwind v4)
-│   │   ├── public/            # robots.txt, sitemap.xml, site.webmanifest, favicon.svg
-│   │   ├── src/
-│   │   │   ├── app/           # Next.js App Router (layout.tsx, page.tsx, privacy-policy/, not-found.tsx)
-│   │   │   ├── components/    # Header, GameBoard, ScoreBoard, GameOverlay, Controls, Settings, FAQ
-│   │   │   ├── context/       # GameContext provider
-│   │   │   ├── hooks/         # useGameLoop, useKeyboardControls, useSwipeControls, useSnakeGame
-│   │   │   └── utils/         # audio (Web Audio API), storage, share
-│   │   ├── next.config.mjs    # Next.js configuration (static export + core transpilation)
-│   │   └── postcss.config.mjs # Tailwind CSS v4 PostCSS configuration
-│   │
-│   └── extension/             # Chrome Extension (Manifest V3 Companion)
-│       └── vite.config.ts     # Dual-target Rollup bundling (background.js + popup.html)
+│   └── web/                   # Snake Game Next.js App (Next.js 16 + React 19 + Tailwind v4)
+│       ├── public/            # robots.txt, sitemap.xml, site.webmanifest, favicon.svg
+│       ├── src/
+│       │   ├── app/           # Next.js App Router (layout.tsx, page.tsx, privacy-policy/, not-found.tsx)
+│       │   ├── components/    # Header, GameBoard, ScoreBoard, GameOverlay, Controls, Settings, FAQ
+│       │   ├── context/       # GameContext provider
+│       │   ├── hooks/         # useGameLoop, useKeyboardControls, useSwipeControls, useSnakeGame
+│       │   └── utils/         # audio (Web Audio API), storage, share
+│       ├── next.config.mjs    # Next.js configuration (static export + core transpilation)
+│       └── postcss.config.mjs # Tailwind CSS v4 PostCSS configuration
 │
 ├── netlify.toml               # Netlify Next.js static deployment configuration
 └── package.json               # Workspace root scripts
@@ -95,9 +92,6 @@ npm install
 ```bash
 # Run Next.js web application dev server (port 3000)
 npm run dev
-
-# Run Chrome extension dev watch mode
-npm run dev:ext
 ```
 
 ### Run Unit Tests
@@ -113,9 +107,6 @@ npm run build:web
 
 # Run preview server for built Next.js application
 npm run start:web
-
-# Build Chrome Extension into packages/extension/dist
-npm run build:ext
 
 # Build all packages across the entire monorepo
 npm run build

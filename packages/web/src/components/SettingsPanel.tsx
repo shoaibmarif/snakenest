@@ -1,17 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
+import { X } from 'lucide-react';
 import type { GameSettings } from '@project/core';
-import {
-  X,
-  Volume2,
-  VolumeX,
-  Moon,
-  Sun,
-  Grid,
-  Touchpad,
-  Sparkles,
-  Trash2,
-  AlertTriangle
-} from 'lucide-react';
 
 interface SettingsPanelProps {
   isOpen: boolean;
@@ -21,22 +12,28 @@ interface SettingsPanelProps {
   onResetData: () => void;
 }
 
+const SWITCHES = [
+  { key: 'soundEnabled', label: 'Sound effects', hint: 'Eating, turning and game over' },
+  { key: 'showGridLines', label: 'Grid lines', hint: 'Show the cells on the board' },
+  { key: 'swipeEnabled', label: 'Swipe to turn', hint: 'Steer by swiping on a touch screen' },
+  { key: 'reducedMotion', label: 'Reduce motion', hint: 'Turn off animations and particles' },
+] as const;
+
+const choiceClass = (active: boolean) =>
+  `min-h-10 flex-1 rounded-md px-3 text-sm font-semibold ${
+    active ? 'bg-panel text-ink border border-line' : 'text-muted hover:text-ink'
+  }`;
+
 export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   isOpen,
   onClose,
   settings,
   onUpdateSetting,
-  onResetData
+  onResetData,
 }) => {
   const [showConfirmReset, setShowConfirmReset] = useState(false);
 
   if (!isOpen) return null;
-
-  const isDark = settings.theme === 'dark';
-  const headingColor = isDark ? 'text-white' : 'text-slate-900';
-  const labelColor = isDark ? 'text-slate-200' : 'text-slate-800';
-  const subTextColor = isDark ? 'text-slate-500' : 'text-slate-500';
-  const dividerColor = isDark ? 'border-slate-800/60' : 'border-slate-200';
 
   const handleConfirmReset = () => {
     onResetData();
@@ -45,105 +42,55 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div
-        className={`w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden transition-colors ${
-          isDark ? 'border-slate-800 bg-slate-900 text-slate-100' : 'border-slate-200 bg-white text-slate-900'
-        }`}
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        className="w-full max-w-md rounded-xl border border-line bg-panel text-ink"
       >
-        {/* Header */}
-        <div className={`flex items-center justify-between border-b px-5 py-4 ${isDark ? 'border-slate-800' : 'border-slate-200'}`}>
-          <h2 className={`text-base font-bold flex items-center gap-2 ${headingColor}`}>
-            Game Settings
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <h2 id="settings-title" className="font-heading text-lg font-bold">
+            Settings
           </h2>
           <button
+            type="button"
             onClick={onClose}
-            className={`rounded-lg p-1.5 transition-colors ${
-              isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-            }`}
+            aria-label="Close settings"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Body */}
-        <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-          {/* Sound Toggle */}
-          <div className="flex items-center justify-between py-1">
-            <div className="flex items-center gap-2.5">
-              {settings.soundEnabled ? (
-                <Volume2 className="h-4 w-4 text-emerald-500" />
-              ) : (
-                <VolumeX className="h-4 w-4 text-slate-400" />
-              )}
-              <div>
-                <div className={`text-xs font-medium ${labelColor}`}>Sound Effects</div>
-                <div className={`text-[10px] ${subTextColor}`}>Audio synthesizers for actions & events</div>
-              </div>
+        <div className="max-h-[75vh] divide-y divide-line overflow-y-auto px-5">
+          <div className="py-4">
+            <p className="mb-2 text-sm font-semibold">Theme</p>
+            <div className="flex gap-1 rounded-lg bg-raised p-1">
+              {(['light', 'dark'] as const).map((theme) => (
+                <button
+                  key={theme}
+                  type="button"
+                  aria-pressed={settings.theme === theme}
+                  onClick={() => onUpdateSetting('theme', theme)}
+                  className={choiceClass(settings.theme === theme)}
+                >
+                  {theme === 'light' ? 'Light' : 'Dark'}
+                </button>
+              ))}
             </div>
-            <button
-              role="switch"
-              aria-checked={settings.soundEnabled}
-              aria-label="Toggle Sound Effects"
-              onClick={() => onUpdateSetting('soundEnabled', !settings.soundEnabled)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                settings.soundEnabled ? 'bg-emerald-600' : (isDark ? 'bg-slate-700' : 'bg-slate-300')
-              }`}
-            >
-              <div
-                className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  settings.soundEnabled ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
           </div>
 
-          {/* Theme Toggle */}
-          <div className={`flex items-center justify-between py-1 border-t pt-3 ${dividerColor}`}>
-            <div className="flex items-center gap-2.5">
-              {isDark ? (
-                <Moon className="h-4 w-4 text-blue-400" />
-              ) : (
-                <Sun className="h-4 w-4 text-amber-500" />
-              )}
-              <div>
-                <div className={`text-xs font-medium ${labelColor}`}>Visual Theme</div>
-                <div className={`text-[10px] ${subTextColor}`}>Toggle dark or light mode</div>
-              </div>
-            </div>
-            <button
-              onClick={() => onUpdateSetting('theme', isDark ? 'light' : 'dark')}
-              className={`text-xs px-3 py-1.5 rounded-lg border capitalize font-semibold transition-colors ${
-                isDark
-                  ? 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
-                  : 'border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200'
-              }`}
-            >
-              {settings.theme} Mode
-            </button>
-          </div>
-
-          {/* Grid Size */}
-          <div className={`py-1 border-t pt-3 ${dividerColor}`}>
-            <div className="flex items-center justify-between mb-2">
-              <div className={`text-xs font-medium ${labelColor}`}>Grid Dimensions</div>
-              <div className="text-[11px] font-mono text-emerald-500 font-bold">{settings.gridSize} × {settings.gridSize}</div>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {[15, 20, 25].map((size) => (
+          <div className="py-4">
+            <p className="mb-2 text-sm font-semibold">Grid size</p>
+            <div className="flex gap-1 rounded-lg bg-raised p-1">
+              {([15, 20, 25] as const).map((size) => (
                 <button
                   key={size}
+                  type="button"
+                  aria-pressed={settings.gridSize === size}
                   onClick={() => onUpdateSetting('gridSize', size)}
-                  className={`py-1.5 rounded-lg text-xs font-mono border transition-all ${
-                    settings.gridSize === size
-                      ? isDark
-                        ? 'border-emerald-500 bg-emerald-950/60 text-emerald-300 font-bold shadow-sm ring-1 ring-emerald-500'
-                        : 'border-emerald-500 bg-emerald-50 text-emerald-800 font-bold shadow-sm ring-1 ring-emerald-500'
-                      : isDark
-                        ? 'border-slate-800 bg-slate-800/60 text-slate-400 hover:text-white'
-                        : 'border-slate-200 bg-slate-100 text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={choiceClass(settings.gridSize === size)}
                 >
                   {size} × {size}
                 </button>
@@ -151,125 +98,58 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             </div>
           </div>
 
-          {/* Show Grid Lines */}
-          <div className={`flex items-center justify-between py-1 border-t pt-3 ${dividerColor}`}>
-            <div className="flex items-center gap-2.5">
-              <Grid className="h-4 w-4 opacity-75" />
+          {SWITCHES.map(({ key, label, hint }) => (
+            <div key={key} className="flex items-center justify-between gap-4 py-4">
               <div>
-                <div className={`text-xs font-medium ${labelColor}`}>Show Grid Lines</div>
-                <div className={`text-[10px] ${subTextColor}`}>Render subtle cell guides on canvas</div>
+                <p className="text-sm font-semibold">{label}</p>
+                <p className="text-sm text-muted">{hint}</p>
               </div>
-            </div>
-            <button
-              role="switch"
-              aria-checked={settings.showGridLines}
-              aria-label="Toggle Show Grid Lines"
-              onClick={() => onUpdateSetting('showGridLines', !settings.showGridLines)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                settings.showGridLines ? 'bg-blue-600' : (isDark ? 'bg-slate-700' : 'bg-slate-300')
-              }`}
-            >
-              <div
-                className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  settings.showGridLines ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Swipe Gestures */}
-          <div className={`flex items-center justify-between py-1 border-t pt-3 ${dividerColor}`}>
-            <div className="flex items-center gap-2.5">
-              <Touchpad className="h-4 w-4 opacity-75" />
-              <div>
-                <div className={`text-xs font-medium ${labelColor}`}>Touch Swipes</div>
-                <div className={`text-[10px] ${subTextColor}`}>Swipe on canvas to direct snake</div>
-              </div>
-            </div>
-            <button
-              role="switch"
-              aria-checked={settings.swipeEnabled}
-              aria-label="Toggle Touch Swipes"
-              onClick={() => onUpdateSetting('swipeEnabled', !settings.swipeEnabled)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                settings.swipeEnabled ? 'bg-blue-600' : (isDark ? 'bg-slate-700' : 'bg-slate-300')
-              }`}
-            >
-              <div
-                className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  settings.swipeEnabled ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Reduce Motion */}
-          <div className={`flex items-center justify-between py-1 border-t pt-3 ${dividerColor}`}>
-            <div className="flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 opacity-75" />
-              <div>
-                <div className={`text-xs font-medium ${labelColor}`}>Reduce Motion</div>
-                <div className={`text-[10px] ${subTextColor}`}>Disable pulsing food animations</div>
-              </div>
-            </div>
-            <button
-              role="switch"
-              aria-checked={settings.reducedMotion}
-              aria-label="Toggle Reduce Motion"
-              onClick={() => onUpdateSetting('reducedMotion', !settings.reducedMotion)}
-              className={`w-11 h-6 flex items-center rounded-full p-1 transition-colors focus-visible:outline-2 focus-visible:outline-emerald-400 ${
-                settings.reducedMotion ? 'bg-blue-600' : (isDark ? 'bg-slate-700' : 'bg-slate-300')
-              }`}
-            >
-              <div
-                className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                  settings.reducedMotion ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Reset Stored Data */}
-          <div className={`border-t pt-4 ${dividerColor}`}>
-            {!showConfirmReset ? (
               <button
-                onClick={() => setShowConfirmReset(true)}
-                className={`w-full flex items-center justify-center gap-2 rounded-xl border py-2.5 px-4 text-xs font-semibold transition-colors ${
-                  isDark
-                    ? 'border-rose-500/30 bg-rose-950/20 text-rose-400 hover:bg-rose-950/40'
-                    : 'border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                type="button"
+                role="switch"
+                aria-checked={settings[key]}
+                aria-label={label}
+                onClick={() => onUpdateSetting(key, !settings[key])}
+                className={`flex h-7 w-12 shrink-0 items-center rounded-full border p-0.5 ${
+                  settings[key] ? 'justify-end border-accent bg-accent' : 'justify-start border-line bg-raised'
                 }`}
               >
-                <Trash2 className="h-4 w-4" />
-                <span>Reset All High Scores & Data</span>
+                <span className={`h-5 w-5 rounded-full ${settings[key] ? 'bg-on-accent' : 'bg-muted'}`} />
               </button>
-            ) : (
-              <div className={`rounded-xl border p-3.5 space-y-3 ${
-                isDark ? 'border-rose-500/50 bg-rose-950/30' : 'border-rose-200 bg-rose-50'
-              }`}>
-                <div className={`flex items-start gap-2.5 text-xs ${isDark ? 'text-rose-300' : 'text-rose-800'}`}>
-                  <AlertTriangle className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
-                  <span>Are you sure? This will delete all high scores, best runs, and personal records permanently.</span>
-                </div>
-                <div className="flex items-center gap-2">
+            </div>
+          ))}
+
+          <div className="py-4">
+            {showConfirmReset ? (
+              <>
+                <p className="text-sm">
+                  This deletes all high scores, best runs and personal records permanently.
+                </p>
+                <div className="mt-3 flex gap-2">
                   <button
+                    type="button"
                     onClick={handleConfirmReset}
-                    className="flex-1 rounded-lg bg-rose-600 py-1.5 text-xs font-bold text-white hover:bg-rose-500 transition-colors"
+                    className="min-h-10 flex-1 rounded-lg border border-danger px-3 text-sm font-semibold text-danger hover:bg-raised"
                   >
-                    Confirm Reset
+                    Delete everything
                   </button>
                   <button
+                    type="button"
                     onClick={() => setShowConfirmReset(false)}
-                    className={`flex-1 rounded-lg border py-1.5 text-xs font-medium transition-colors ${
-                      isDark
-                        ? 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-                    }`}
+                    className="min-h-10 flex-1 rounded-lg border border-line px-3 text-sm font-semibold hover:bg-raised"
                   >
                     Cancel
                   </button>
                 </div>
-              </div>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowConfirmReset(true)}
+                className="min-h-10 text-sm font-semibold text-danger hover:underline"
+              >
+                Reset scores and data
+              </button>
             )}
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   GameState,
   GameSettings,
@@ -6,6 +6,8 @@ import {
   Direction,
   GameMode,
   Difficulty,
+  DEFAULT_GAME_SETTINGS,
+  DEFAULT_GAME_STATISTICS,
   SPEED_MAP,
   TIME_CHALLENGE_DEFAULT_SECONDS,
   createInitialSnake,
@@ -26,8 +28,10 @@ import { soundManager } from '../utils/audio';
 import { useGameLoop } from './useGameLoop';
 
 export function useSnakeGame() {
-  const [settings, setSettings] = useState<GameSettings>(() => loadStoredSettings());
-  const [statistics, setStatistics] = useState<GameStatistics>(() => loadStoredStatistics());
+  const [settings, setSettings] = useState<GameSettings>(DEFAULT_GAME_SETTINGS);
+  const [statistics, setStatistics] = useState<GameStatistics>(DEFAULT_GAME_STATISTICS);
+  // Saved data is read after mount so the first render matches the static HTML
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // Initialize sound manager with persisted setting
   useEffect(() => {
@@ -36,13 +40,13 @@ export function useSnakeGame() {
 
   // Save settings whenever they change
   useEffect(() => {
-    saveStoredSettings(settings);
-  }, [settings]);
+    if (isLoaded) saveStoredSettings(settings);
+  }, [isLoaded, settings]);
 
   // Save statistics whenever they change
   useEffect(() => {
-    saveStoredStatistics(statistics);
-  }, [statistics]);
+    if (isLoaded) saveStoredStatistics(statistics);
+  }, [isLoaded, statistics]);
 
   // Game state initializer helper
   const createFreshGameState = useCallback((
@@ -71,12 +75,23 @@ export function useSnakeGame() {
     };
   }, []);
 
-  const [gameState, setGameState] = useState<GameState>(() => {
-    const initialStats = loadStoredStatistics();
-    const initialSets = loadStoredSettings();
-    const bestScore = initialStats.bestScores[initialSets.gameMode] || 0;
-    return createFreshGameState(initialSets.gameMode, initialSets.gridSize, bestScore);
-  });
+  const [gameState, setGameState] = useState<GameState>(() =>
+    createFreshGameState(DEFAULT_GAME_SETTINGS.gameMode, DEFAULT_GAME_SETTINGS.gridSize, 0)
+  );
+
+  // Layout effect: applies saved data before the first paint
+  useLayoutEffect(() => {
+    const stored = loadStoredSettings();
+    const storedStats = loadStoredStatistics();
+    setSettings(stored);
+    setStatistics(storedStats);
+    setGameState(createFreshGameState(
+      stored.gameMode,
+      stored.gridSize,
+      storedStats.bestScores[stored.gameMode] || 0
+    ));
+    setIsLoaded(true);
+  }, [createFreshGameState]);
 
   // Direction queue to smoothly buffer rapid inputs (e.g., DOWN then LEFT before next tick)
   const directionQueueRef = useRef<Direction[]>([]);
@@ -296,6 +311,7 @@ export function useSnakeGame() {
   }, [createFreshGameState]);
 
   return {
+    isLoaded,
     gameState,
     settings,
     statistics,

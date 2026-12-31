@@ -24,7 +24,7 @@ describe('@project/core logic engine', () => {
 
   describe('analyzeText', () => {
     it('computes accurate text metrics', () => {
-      const sample = 'TypeScript monorepo with pure logic engine shared across web and chrome extension.';
+      const sample = 'TypeScript monorepo with pure logic engine shared across web pages and tests.';
       const metrics = analyzeText(sample);
 
       expect(metrics.charCount).toBe(sample.length);

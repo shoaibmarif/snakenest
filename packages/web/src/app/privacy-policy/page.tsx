@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PrivacyPolicyClient } from './PrivacyPolicyClient';
+import { PrivacyPolicy } from '../../components/PrivacyPolicy';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <PrivacyPolicyClient />
+      <PrivacyPolicy />
     </main>
   );
 }

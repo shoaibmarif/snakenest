@@ -17,13 +17,10 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
     resetData,
   } = useGame();
 
-  const isDark = settings.theme === 'dark';
 
   return (
     <div
-      className={`min-h-screen w-full overflow-x-hidden flex flex-col transition-colors duration-200 selection:bg-emerald-500 selection:text-white ${
-        isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
-      }`}
+      className="flex min-h-screen w-full flex-col overflow-x-clip bg-page text-ink"
     >
       <Header
         settings={settings}
@@ -42,7 +39,7 @@ function LayoutShell({ children }: { children: React.ReactNode }) {
         onResetData={resetData}
       />
 
-      <Footer theme={settings.theme} />
+      <Footer />
     </div>
   );
 }
