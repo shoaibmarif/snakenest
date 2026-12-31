@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { ALL_ITEMS, CATEGORIES } from '../config/registry';
+import { CATEGORIES, GAME_MODES } from '../config/registry';
 import { SITE_CONFIG } from '../lib/seo';
 
 export const dynamic = 'force-static';
@@ -31,12 +31,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9
   }));
 
-  // 3. Individual Mode and Tool Pages
-  const itemRoutes: MetadataRoute.Sitemap = ALL_ITEMS.map((item) => ({
+  // 3. Individual Mode Pages
+  const itemRoutes: MetadataRoute.Sitemap = GAME_MODES.map((item) => ({
     url: `${SITE_CONFIG.siteUrl}${item.canonicalPath}`,
     lastModified: currentDate,
-    changeFrequency: item.category === 'modes' ? 'weekly' : 'monthly',
-    priority: item.category === 'modes' ? 0.9 : 0.8
+    changeFrequency: 'weekly',
+    priority: 0.9
   }));
 
   return [...coreRoutes, ...categoryRoutes, ...itemRoutes];

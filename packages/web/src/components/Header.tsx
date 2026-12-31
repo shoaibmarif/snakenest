@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Moon, Settings, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import type { GameSettings } from '@project/core';
-import { GAME_MODES, DEV_TOOLS } from '../config/registry';
+import { GAME_MODES } from '../config/registry';
 import { Logo } from './Logo';
 
 interface HeaderProps {
@@ -18,7 +18,6 @@ interface HeaderProps {
 const NAV_LINKS = [
   { href: '/', label: 'Play' },
   { href: '/modes', label: 'Game modes' },
-  { href: '/tools', label: 'Developer tools' },
   { href: '/#how-to-play', label: 'How to play' },
 ];
 
@@ -50,7 +49,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const menuGroups = [
     { title: 'Game modes', base: '/modes', items: GAME_MODES },
-    { title: 'Developer tools', base: '/tools', items: DEV_TOOLS },
   ];
 
   return (

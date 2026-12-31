@@ -3,7 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { Github, Linkedin } from 'lucide-react';
-import { GAME_MODES, DEV_TOOLS } from '../config/registry';
+import { GAME_MODES } from '../config/registry';
+import { SPONSORS } from '../config/sponsors';
 import { Logo } from './Logo';
 
 const LINK = 'text-muted transition-colors hover:text-ink';
@@ -41,25 +42,33 @@ export const Footer: React.FC = () => (
           </div>
         </div>
 
-        {[
-          { title: 'Game modes', base: '/modes', items: GAME_MODES },
-          { title: 'Developer tools', base: '/tools', items: DEV_TOOLS },
-        ].map(({ title, base, items }) => (
-          <div key={base}>
-            <Link href={base} className="font-semibold text-ink hover:underline">
-              {title}
-            </Link>
-            <ul className="mt-3 space-y-2.5">
-              {items.map((item) => (
-                <li key={item.slug}>
-                  <Link href={`${base}/${item.slug}`} className={LINK}>
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <Link href="/modes" className="font-semibold text-ink hover:underline">
+            Game modes
+          </Link>
+          <ul className="mt-3 space-y-2.5">
+            {GAME_MODES.map((item) => (
+              <li key={item.slug}>
+                <Link href={item.canonicalPath} className={LINK}>
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-semibold text-ink">Sponsors</p>
+          <ul className="mt-3 space-y-2.5">
+            {SPONSORS.map(({ name, url }) => (
+              <li key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div>
           <p className="font-semibold text-ink">Site</p>

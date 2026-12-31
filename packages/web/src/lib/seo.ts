@@ -88,7 +88,7 @@ export function buildItemMetadata(item: RegistryItem): Metadata {
 
 export function buildCategoryMetadata(category: CategoryInfo): Metadata {
   return buildPageMetadata({
-    title: `${category.name} – Free Online Arcade & Tools`,
+    title: `${category.name} - Free Online Arcade`,
     description: category.description,
     path: category.canonicalPath,
     keywords: [category.primaryKeyword, category.name.toLowerCase()]
@@ -122,58 +122,32 @@ export function buildItemJsonLd(item: RegistryItem) {
     { name: item.name, url: item.canonicalPath }
   ]);
 
-  const specificSchema =
-    item.category === 'modes'
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'VideoGame',
-          '@id': `${canonicalUrl}#game`,
-          name: item.name,
-          headline: item.headline,
-          description: item.longDescription,
-          url: canonicalUrl,
-          image: SITE_CONFIG.ogImage,
-          genre: ['Arcade', 'Retro', 'Action', 'Casual'],
-          playMode: 'SinglePlayer',
-          applicationCategory: 'Game',
-          operatingSystem: 'Any modern web browser',
-          inLanguage: 'en',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock'
-          },
-          author: {
-            '@type': 'Person',
-            name: SITE_CONFIG.author,
-            url: SITE_CONFIG.authorUrl
-          }
-        }
-      : {
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          '@id': `${canonicalUrl}#webapp`,
-          name: item.name,
-          headline: item.headline,
-          description: item.longDescription,
-          url: canonicalUrl,
-          image: SITE_CONFIG.ogImage,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any modern web browser',
-          browserRequirements: 'Requires modern JavaScript support',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock'
-          },
-          author: {
-            '@type': 'Person',
-            name: SITE_CONFIG.author,
-            url: SITE_CONFIG.authorUrl
-          }
-        };
+  const gameSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    '@id': `${canonicalUrl}#game`,
+    name: item.name,
+    headline: item.headline,
+    description: item.longDescription,
+    url: canonicalUrl,
+    image: SITE_CONFIG.ogImage,
+    genre: ['Arcade', 'Retro', 'Action', 'Casual'],
+    playMode: 'SinglePlayer',
+    applicationCategory: 'Game',
+    operatingSystem: 'Any modern web browser',
+    inLanguage: 'en',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock'
+    },
+    author: {
+      '@type': 'Person',
+      name: SITE_CONFIG.author,
+      url: SITE_CONFIG.authorUrl
+    }
+  };
 
   const faqSchema =
     item.faqs && item.faqs.length > 0
@@ -192,7 +166,7 @@ export function buildItemJsonLd(item: RegistryItem) {
         }
       : null;
 
-  return [breadcrumbs, specificSchema, ...(faqSchema ? [faqSchema] : [])];
+  return [breadcrumbs, gameSchema, ...(faqSchema ? [faqSchema] : [])];
 }
 
 export function buildCategoryJsonLd(category: CategoryInfo, items: RegistryItem[]) {

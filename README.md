@@ -19,6 +19,7 @@ A free snake game that runs in the browser, with four game modes and four speeds
 - [Pages](#pages)
 - [Deployment](#deployment)
 - [Data and privacy](#data-and-privacy)
+- [Sponsors](#sponsors)
 - [Contributing](#contributing)
 - [Author](#author)
 
@@ -64,7 +65,6 @@ The values live in [`constants.ts`](packages/core/src/game/constants.ts) and [`s
 - Sound effects generated with the Web Audio API, so there are no audio files to download
 - High scores and lifetime statistics, saved in the browser
 - Score sharing through the device's share menu, or copied to the clipboard
-- Three small text tools: a [slug generator](https://snakenest.vercel.app/tools/slug-generator), a [text analyzer](https://snakenest.vercel.app/tools/text-analyzer) and an [FNV-1a hash generator](https://snakenest.vercel.app/tools/hash-generator)
 
 ## Run it locally
 
@@ -107,16 +107,14 @@ snakenest/
 ├── packages/
 │   ├── core/
 │   │   ├── src/
-│   │   │   ├── algorithms/    # Slug, text and hash functions used by the tools
-│   │   │   ├── game/          # Engine, collision, food, scoring, modes
-│   │   │   └── models/        # Shared types
+│   │   │   └── game/          # Engine, collision, food, scoring, modes
 │   │   └── tests/             # Vitest tests
 │   └── web/
 │       ├── public/            # Favicon, share image, web manifest
 │       └── src/
 │           ├── app/           # Next.js routes, sitemap, robots
 │           ├── components/    # Board, controls, header, footer
-│           ├── config/        # Mode and tool pages (registry.ts)
+│           ├── config/        # Mode pages (registry.ts)
 │           ├── context/       # Shared game state
 │           ├── hooks/         # Game loop, keyboard, swipe
 │           ├── lib/           # SEO metadata and site URL
@@ -132,11 +130,10 @@ Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Vitest.
 | --- | --- |
 | `/` | The game |
 | `/modes` and `/modes/[slug]` | All modes, and one playable page per mode |
-| `/tools` and `/tools/[slug]` | The text tools |
 | `/privacy-policy` | Privacy policy |
 | `/sitemap.xml`, `/robots.txt` | Generated at build time |
 
-Mode and tool pages come from [`registry.ts`](packages/web/src/config/registry.ts). A new entry there also gets a page and a place in the sitemap. The game rules or the tool itself still have to be written.
+Mode pages come from [`registry.ts`](packages/web/src/config/registry.ts). A new entry there also gets a page and a place in the sitemap. The game rules still have to be written.
 
 ## Deployment
 
@@ -147,6 +144,11 @@ If you host a copy on another domain, search `packages/web/src` for `snakenest.v
 ## Data and privacy
 
 Scores, statistics and settings are stored in your browser's local storage and are not sent to a server. The live site uses Google Analytics to count visits. See the [privacy policy](https://snakenest.vercel.app/privacy-policy) for details.
+
+## Sponsors
+
+- [ToolEnhancer](http://toolenhancer.com/): Free online tools for images, video, audio and PDFs.
+- [CalcDigit](https://calcdigit.com): Free online calculators for finance, health and maths.
 
 ## Contributing
 

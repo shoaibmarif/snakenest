@@ -10,7 +10,7 @@ interface ItemDetailsProps {
   allLabel: string;
 }
 
-/** The written half of a mode or tool page: description, features, steps, questions, related links. */
+/** The written half of a mode page: description, features, steps, questions, related links. */
 export const ItemDetails: React.FC<ItemDetailsProps> = ({ item, relatedItems, relatedTitle, allHref, allLabel }) => (
   <>
     <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-[3fr_2fr]">

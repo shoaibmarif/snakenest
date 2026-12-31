@@ -8,7 +8,7 @@ export interface FaqItem {
 export interface RegistryItem {
   id: string;
   slug: string;
-  category: 'modes' | 'tools';
+  category: 'modes';
   categoryName: string;
   name: string;
   shortDesc: string;
@@ -27,7 +27,7 @@ export interface RegistryItem {
 }
 
 export interface CategoryInfo {
-  slug: 'modes' | 'tools';
+  slug: 'modes';
   name: string;
   headline: string;
   description: string;
@@ -35,7 +35,7 @@ export interface CategoryInfo {
   canonicalPath: string;
 }
 
-export const CATEGORIES: Record<'modes' | 'tools', CategoryInfo> = {
+export const CATEGORIES: Record<'modes', CategoryInfo> = {
   modes: {
     slug: 'modes',
     name: 'Game Modes',
@@ -44,15 +44,6 @@ export const CATEGORIES: Record<'modes' | 'tools', CategoryInfo> = {
       'Discover all SnakeNest game modes: Classic Arena, Endless Border-Wrap, 60-Second Time Challenge, and Maze Obstacles. Play free online with high scores and touch controls.',
     primaryKeyword: 'snake game modes',
     canonicalPath: '/modes'
-  },
-  tools: {
-    slug: 'tools',
-    name: 'Developer Tools',
-    headline: 'Free Client-Side Developer Utilities & Algorithms',
-    description:
-      'Browser-based, 100% private developer tools powered by the @project/core engine. Generate URL slugs, analyze text word counts, and compute fast 32-bit FNV-1a hashes offline.',
-    primaryKeyword: 'developer utilities online',
-    canonicalPath: '/tools'
   }
 };
 
@@ -323,202 +314,10 @@ export const GAME_MODE_ITEMS: RegistryItem[] = [
   }
 ];
 
-export const TOOL_ITEMS: RegistryItem[] = [
-  {
-    id: 'slug-generator',
-    slug: 'slug-generator',
-    category: 'tools',
-    categoryName: 'Developer Tools',
-    name: 'URL Slug Generator',
-    shortDesc: 'SEO Clean URL Slugs',
-    headline: 'Free URL Slug Generator Online – Clean, SEO-Friendly Slugs',
-    description:
-      'Convert titles and text into clean, URL-safe slugs instantly in your browser. Removes special characters, normalizes whitespace, and optimizes for SEO.',
-    longDescription:
-      'The SnakeNest URL Slug Generator transforms article titles, product names, and arbitrary strings into clean, human-readable, and search-engine-optimized URL slugs. It runs entirely on client-side algorithms from @project/core with zero server latency, zero analytics tracking, and instant one-click clipboard copying.',
-    primaryKeyword: 'url slug generator',
-    secondaryKeywords: [
-      'slug generator online',
-      'clean url creator',
-      'seo slug tool',
-      'slugify text'
-    ],
-    canonicalPath: '/tools/slug-generator',
-    iconName: 'Link2',
-    features: [
-      'Instant real-time client-side conversion as you type',
-      'One-click copy to clipboard with visual confirmation',
-      'Strips punctuation, accents, and invalid URI characters',
-      'Converts spaces and underscores into clean dashes',
-      '100% client-side: zero text leaves your device'
-    ],
-    howToSteps: [
-      {
-        step: '1. Enter Your Text',
-        instruction: 'Type or paste any article headline, title, or string into the input area.'
-      },
-      {
-        step: '2. Review Generated Slug',
-        instruction: 'The normalized, lowercased, hyphen-separated slug updates in real-time.'
-      },
-      {
-        step: '3. Copy Output',
-        instruction: 'Click the Copy button to immediately place the formatted slug on your clipboard.'
-      }
-    ],
-    faqs: [
-      {
-        question: 'What is a URL slug?',
-        answer:
-          'A URL slug is the human-readable portion of a web address that identifies a specific page. Slugs are lowercase, hyphen-separated, and contain no spaces or special characters for optimal SEO and readability.'
-      },
-      {
-        question: 'Does this slug generator send my text to a server?',
-        answer:
-          'No! All string transformations are executed locally in your browser memory using pure TypeScript algorithms from @project/core. Nothing is ever sent to a remote server.'
-      },
-      {
-        question: 'Are special characters automatically removed?',
-        answer:
-          'Yes. The slugify function removes symbols, punctuation, and non-alphanumeric characters while trimming leading and trailing hyphens.'
-      }
-    ],
-    relatedSlugs: ['text-analyzer', 'hash-generator']
-  },
-  {
-    id: 'text-analyzer',
-    slug: 'text-analyzer',
-    category: 'tools',
-    categoryName: 'Developer Tools',
-    name: 'Text Analyzer & Word Counter',
-    shortDesc: 'Words, Chars & Read Time',
-    headline: 'Text Analyzer & Word Counter Online – Instant Writing Metrics',
-    description:
-      'Analyze word count, character count, and estimated reading time online. Real-time text statistics with 100% privacy and zero latency.',
-    longDescription:
-      'The SnakeNest Text Analyzer provides essential writing metrics including exact character count, total word count, and estimated reading duration based on the standard 200 words-per-minute benchmark. Ideal for copywriters, bloggers, and developers composing UI labels, meta descriptions, or technical documentation.',
-    primaryKeyword: 'text analyzer online',
-    secondaryKeywords: [
-      'word counter tool',
-      'character counter online',
-      'reading time calculator',
-      'free text metrics'
-    ],
-    canonicalPath: '/tools/text-analyzer',
-    iconName: 'FileText',
-    features: [
-      'Real-time character and word count calculations',
-      'Estimated reading duration in minutes (200 wpm standard)',
-      'Built-in 32-bit FNV-1a checksum fingerprinting',
-      'Handles multi-line input and irregular whitespace smoothly',
-      'Completely offline and privacy-friendly'
-    ],
-    howToSteps: [
-      {
-        step: '1. Paste Your Content',
-        instruction: 'Paste your draft, essay, or text snippet into the analysis editor.'
-      },
-      {
-        step: '2. Inspect Metrics',
-        instruction: 'Review immediate counts for total characters, words, and estimated reading duration.'
-      },
-      {
-        step: '3. Fine-Tune Length',
-        instruction: 'Adjust sentences to meet meta description thresholds (140-160 chars) or target word counts.'
-      }
-    ],
-    faqs: [
-      {
-        question: 'How is reading time calculated?',
-        answer:
-          'Reading time is calculated assuming an average adult reading speed of 200 words per minute, rounded up to the nearest minute.'
-      },
-      {
-        question: 'Does the character count include spaces?',
-        answer:
-          'Yes. The total character count includes letters, numbers, punctuation, and spaces to align with standard publishing and SEO meta tag requirements.'
-      },
-      {
-        question: 'Is there a limit on how much text I can analyze?',
-        answer:
-          'Because the calculation runs entirely client-side in browser memory, you can analyze articles with tens of thousands of words without delays.'
-      }
-    ],
-    relatedSlugs: ['slug-generator', 'hash-generator']
-  },
-  {
-    id: 'hash-generator',
-    slug: 'hash-generator',
-    category: 'tools',
-    categoryName: 'Developer Tools',
-    name: 'FNV-1a Hash Generator',
-    shortDesc: 'Fast 32-Bit Checksum',
-    headline: 'FNV-1a Hash Generator Online – Fast 32-Bit String Checksums',
-    description:
-      'Compute fast non-cryptographic 32-bit FNV-1a hashes in real-time. Ideal for cache keys, hash tables, and data fingerprinting.',
-    longDescription:
-      'The SnakeNest FNV-1a Hash Generator calculates fast, non-cryptographic 32-bit Fowler–Noll–Vo hashes directly in your browser. FNV-1a is renowned for high dispersion, minimal collision rates on short strings, and speed, making it the ideal algorithm for cache key generation, hash tables, and client-side data identification.',
-    primaryKeyword: 'fnv1a hash generator',
-    secondaryKeywords: [
-      '32 bit hash generator',
-      'string hash online',
-      'fnv hash tool',
-      'fast checksum calculator'
-    ],
-    canonicalPath: '/tools/hash-generator',
-    iconName: 'Hash',
-    features: [
-      'Pure 32-bit FNV-1a non-cryptographic algorithm',
-      'Real-time output with 8-character hexadecimal formatting',
-      'One-click copy to clipboard with toast notification',
-      'Direct algorithm export from @project/core',
-      'Zero server dependencies: 100% playable offline'
-    ],
-    howToSteps: [
-      {
-        step: '1. Enter String',
-        instruction: 'Type or paste any text string into the hash input field.'
-      },
-      {
-        step: '2. View Hex Checksum',
-        instruction: 'Watch the 32-bit hexadecimal representation calculate in real time.'
-      },
-      {
-        step: '3. Copy Hash',
-        instruction: 'Click the Copy button to copy the 0x-prefixed hash string directly.'
-      }
-    ],
-    faqs: [
-      {
-        question: 'What is FNV-1a?',
-        answer:
-          'FNV-1a (Fowler–Noll–Vo) is a fast non-cryptographic hash function designed for high dispersion and low collision rates, commonly used in hash tables, database indexing, and cache keys.'
-      },
-      {
-        question: 'Is FNV-1a safe for passwords or cryptographic signatures?',
-        answer:
-          'No! FNV-1a is intentionally non-cryptographic and optimized for speed and dispersion. It should never be used for password hashing, digital signatures, or sensitive security tokens.'
-      },
-      {
-        question: 'What format does this tool output?',
-        answer:
-          'The tool outputs standard 32-bit hexadecimal strings padded to 8 characters with a 0x prefix (e.g., 0x811c9dc5).'
-      }
-    ],
-    relatedSlugs: ['slug-generator', 'text-analyzer']
-  }
-];
-
-export const ALL_ITEMS: RegistryItem[] = [...GAME_MODE_ITEMS, ...TOOL_ITEMS];
 export const GAME_MODES: RegistryItem[] = GAME_MODE_ITEMS;
-export const DEV_TOOLS: RegistryItem[] = TOOL_ITEMS;
 
 export function getItemBySlug(slug: string): RegistryItem | undefined {
-  return ALL_ITEMS.find((item) => item.slug === slug);
-}
-
-export function getItemsByCategory(category: 'modes' | 'tools'): RegistryItem[] {
-  return ALL_ITEMS.filter((item) => item.category === category);
+  return GAME_MODE_ITEMS.find((item) => item.slug === slug);
 }
 
 export function getRelatedItems(item: RegistryItem): RegistryItem[] {

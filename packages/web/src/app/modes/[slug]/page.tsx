@@ -7,6 +7,7 @@ import { buildItemMetadata, buildItemJsonLd } from '../../../lib/seo';
 import { Breadcrumbs } from '../../../components/Breadcrumbs';
 import { ModeGameArena } from './ModeGameArena';
 import { ItemDetails } from '../../../components/ItemDetails';
+import { SponsorCard } from '../../../components/SponsorCard';
 
 interface ModePageProps {
   params: Promise<{ slug: string }>;
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ModePageProps): Promise<Metadata> {
   const { slug } = await params;
   const item = getItemBySlug(slug);
-  if (!item || item.category !== 'modes') {
+  if (!item) {
     return {};
   }
   return buildItemMetadata(item);
@@ -31,7 +32,7 @@ export default async function ModePage({ params }: ModePageProps) {
   const { slug } = await params;
   const item = getItemBySlug(slug);
 
-  if (!item || item.category !== 'modes' || !item.modeId) {
+  if (!item || !item.modeId) {
     notFound();
   }
 
@@ -60,6 +61,8 @@ export default async function ModePage({ params }: ModePageProps) {
             <p className="max-w-2xl leading-relaxed text-muted">{item.description}</p>
           </header>
         </div>
+
+        <SponsorCard />
 
         <ModeGameArena initialMode={item.modeId} />
 
