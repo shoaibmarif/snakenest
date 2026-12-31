@@ -130,7 +130,7 @@ Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4 and Vitest.
 | --- | --- |
 | `/` | The game |
 | `/modes` and `/modes/[slug]` | All modes, and one playable page per mode |
-| `/contact` | Contact form that opens a prefilled GitHub issue |
+| `/contact` | Contact email address |
 | `/privacy-policy` | Privacy policy |
 | `/terms` | Terms and conditions |
 | `/sitemap.xml`, `/robots.txt` | Generated at build time |

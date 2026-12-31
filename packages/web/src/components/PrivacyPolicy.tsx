@@ -48,11 +48,10 @@ export const PrivacyPolicy: React.FC = () => (
     </section>
 
     <section>
-      <h2>Contact form</h2>
+      <h2>Email</h2>
       <p>
-        SnakeNest does not store what you type in the contact form. When you press the button, your browser
-        passes the subject and message to GitHub, where you decide whether to post them publicly.
-        GitHub&apos;s own privacy policy applies there.
+        If you email the developer, your address and message arrive in a Gmail inbox. The SnakeNest site
+        does not store them.
       </p>
     </section>
 
